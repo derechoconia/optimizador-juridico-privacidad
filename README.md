@@ -17,7 +17,7 @@ Un solo archivo que se abre con doble clic en el navegador. No hay que instalar 
 
 ## Cómo se abre
 
-Hay una sola versión y no necesita internet: los programas que usa (el lector de PDF y el OCR) están dentro del archivo, y la página le indica al navegador que bloquee cualquier conexión hacia afuera.
+Hay una sola versión y no necesita internet: los programas que usa (el lector de PDF, sus decodificadores de imágenes escaneadas y el OCR) están dentro del archivo, y la página le indica al navegador que bloquee cualquier conexión hacia afuera.
 
 - **En línea:** desde [derechoconia.ar/optimizador-juridico-privacidad](https://derechoconia.ar/optimizador-juridico-privacidad). La página se descarga una vez (como en cualquier sitio, el servidor registra la visita) y después trabaja sola: los documentos no viajan a ningún lado.
 - **Sin conexión:** descargá `optimizador-juridico-privacidad.html` (unos 9 MB) y abrilo con doble clic. Es la opción recomendada para expedientes reales, porque ni siquiera queda registro de que alguien abrió la página.
@@ -120,14 +120,14 @@ Para que el modelo respete los códigos, agregá a tu consulta: *«Mantené los 
 | Etapa | Dónde ocurre | Sale algo de tu computadora |
 |---|---|---|
 | Abrir el PDF | En la memoria del navegador | No |
-| Pasar a texto | En el navegador, con PDF.js | No |
+| Pasar a texto | En el navegador, con PDF.js y sus decodificadores de imágenes | No |
 | OCR | En el navegador, con Tesseract.js | No |
 | Recorte y seudonimización | En el navegador, con reglas de búsqueda y reemplazo | No |
 | Tabla de equivalencias | En la memoria de la página; solo se guarda si la descargás | No |
 | Botón **Borrar todo** o cerrar la pestaña | Se borra todo de la página | — |
 | Archivos que descargaste (texto, tabla CSV) | Quedan en tu carpeta de descargas | Solo si esa carpeta se sincroniza con la nube |
 
-**No hay ninguna conexión.** Los programas (PDF.js 6.4.299, de Mozilla, y Tesseract.js 5.1.1) y el diccionario de castellano para el OCR están dentro del archivo, y la página le indica al navegador que bloquee cualquier conexión hacia afuera. Aunque hubiera un error en el código, el navegador no dejaría salir nada. La herramienta no tiene servidor propio: no hay nadie del otro lado que pueda recibir un documento.
+**No hay ninguna conexión.** Los programas (PDF.js 6.4.299, de Mozilla, con sus decodificadores de imágenes escaneadas, y Tesseract.js 5.1.1) y el diccionario de castellano para el OCR están dentro del archivo, y la página le indica al navegador que bloquee cualquier conexión hacia afuera. Aunque hubiera un error en el código, el navegador no dejaría salir nada. La herramienta no tiene servidor propio: no hay nadie del otro lado que pueda recibir un documento.
 
 **Seguridad del lector de PDF.** Se usa una versión de PDF.js sin fallas conocidas, posterior a la corrección de CVE-2024-4367 (una falla que permitía ejecutar código con un PDF armado a propósito).
 
@@ -237,6 +237,7 @@ No hay un formato uniforme para los escritos que los profesionales suben al sist
 - **PDF con texto**, generados desde un procesador de textos: se leen directo, sin OCR, y es el caso más confiable.
 - **Escaneos con reconocimiento de caracteres ya aplicado**: traen una capa de texto hecha por otro programa, que a veces incluye errores, como letras de otro alfabeto que se ven iguales a las nuestras.
 - **Fotos o escaneos sin texto**: cada hoja es una imagen y se leen con el OCR de la herramienta.
+- **Escaneos en blanco y negro de 1 bit** (compresión CCITT o JBIG2, como los que genera el PJN) y **escaneos en JPEG 2000**: necesitan decodificadores propios, que también vienen dentro del archivo. Si alguna imagen igual no se puede leer, la página se ve en blanco y la herramienta lo avisa («páginas con una imagen que no se pudo leer»), en lugar de darla por leída con OCR. En ese caso, guardá esas páginas como imagen (JPG) y convertilas de nuevo.
 - **PDF con texto ilegible**: algunos programas (por ejemplo, PDFCreator) guardan las letras con fuentes de codificación propia; en pantalla se leen bien, pero al extraer el texto salen símbolos («!"#$%&…»). La herramienta lo detecta y lee esas páginas con OCR, avisando cuáles fueron.
 - **Documentos "impresos" a PDF** (por ejemplo, con "Microsoft Print to PDF"): también quedan como imágenes, incluida la firma digital, que pasa a ser parte del dibujo de la página.
 - **PDF que guardan las palabras de un renglón en desorden** (por ejemplo, una palabra en negrita después del resto): la herramienta las reordena según su posición en la hoja.
@@ -264,7 +265,7 @@ Además, algunos traen numeración de renglones en el margen y otros firmas digi
 
 ## Créditos y licencia
 
-- Lectura de PDF: [PDF.js](https://mozilla.github.io/pdf.js/), de Mozilla (licencia Apache 2.0).
+- Lectura de PDF: [PDF.js](https://mozilla.github.io/pdf.js/), de Mozilla (licencia Apache 2.0), con sus decodificadores de escaneos CCITT y JBIG2 (basado en [PDFium](https://pdfium.googlesource.com/pdfium/), BSD de 3 cláusulas) y JPEG 2000 (basado en [OpenJPEG](https://github.com/uclouvain/openjpeg), BSD de 2 cláusulas).
 - OCR: [Tesseract.js](https://github.com/naptha/tesseract.js) y el motor Tesseract OCR (licencia Apache 2.0), con las librerías de imágenes que incorporan (Leptonica, libjpeg, libpng, libtiff, libwebp, giflib, zlib y OpenLibm). Este software se basa en parte en el trabajo del Independent JPEG Group.
 - El detalle de cada componente y sus licencias completas están en [LICENCIAS-DE-TERCEROS.md](LICENCIAS-DE-TERCEROS.md).
 - El código propio de esta herramienta se distribuye con **licencia MIT** (ver [LICENSE](LICENSE)): se puede usar, copiar y modificar libremente, sin garantía de ningún tipo.
@@ -273,6 +274,6 @@ Además, algunos traen numeración de renglones en el margen y otros firmas digi
 
 | Archivo | Fecha | Huella SHA-256 |
 |---|---|---|
-| `optimizador-juridico-privacidad.html` | 27/11/2026 | `d8204d8474d4c7650127049ba83d9b097cc7a1a26cffc9f9d58519f6cdc7b288` |
+| `optimizador-juridico-privacidad.html` | 02/12/2026 | `4ecb6f9d17360cb8ac592699ca722c5f90b2a91594d9f31c1efac1082e82fa72` |
 
 Desarrollada por **@derechoconia** (Instagram, X, TikTok) · [derechoconia.ar](https://derechoconia.ar), con la asistencia de **Claude Opus 5.5** ([Anthropic](https://www.anthropic.com)) en el código y la documentación.
